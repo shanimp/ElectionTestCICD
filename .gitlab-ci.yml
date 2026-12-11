@@ -1,30 +1,43 @@
 
 stages:
   - test
+  - build
   - deploy
 
-# Check that the HTML file exists
+# STAGE 1: TEST
 test_website:
   stage: test
   image: alpine:latest
   script:
-    - echo "Checking Election Commission website..."
+    - echo "Testing Election Commission Website..."
     - test -f index.html
-    - echo "HTML file found successfully!"
+    - echo "HTML file exists!"
+    - echo "Test completed successfully"
 
-# Deploy website using GitLab Pages
-deploy_website:
+# STAGE 2: BUILD
+build_website:
+  stage: build
+  image: alpine:latest
+  script:
+    - echo "Building Election Commission Website..."
+    - mkdir -p public
+    - cp index.html public/
+    - if [ -d css ]; then cp -r css public/; fi
+    - if [ -d js ]; then cp -r js public/; fi
+    - if [ -d images ]; then cp -r images public/; fi
+    - echo "Build completed successfully"
+  artifacts:
+    paths:
+      - public/
+
+# STAGE 3: DEPLOY
+pages:
   stage: deploy
   image: alpine:latest
   script:
-    - echo "Deploying Election Commission website..."
-    - mkdir -p public
-    - cp index.html public/index.html
-    - echo "Website deployment completed!"
+    - echo "Deploying Election Commission Website..."
+    - echo "Deployment completed successfully!"
   pages:
     publish: public
-  artifacts:
-    paths:
-      - public
   rules:
     - if: '$CI_COMMIT_BRANCH == "main"'
