@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Election Commission</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #333;
+        }
+
+        header {
+            background: #12366b;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        nav {
+            background: #0b2447;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 15px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #ffd700;
+        }
+
+        .hero {
+            background: #dce8f7;
+            padding: 70px 20px;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 36px;
+            color: #12366b;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 18px;
+        }
+
+        .container {
+            width: 90%;
+            margin: 30px auto;
+        }
+
+        .section-title {
+            color: #12366b;
+            margin-bottom: 20px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px #00000015;
+        }
+
+        .card h3 {
+            color: #12366b;
+            margin-bottom: 10px;
+        }
+
+        button {
+            background: #12366b;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            margin-top: 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #24569b;
+        }
+
+        footer {
+            background: #12366b;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 40px;
+        }
+
+        @media(max-width: 600px) {
+            nav a {
+                display: inline-block;
+                margin: 8px;
+            }
+
+            .hero h2 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>ELECTION COMMISSION</h1>
+    <p>Democratic Rights | Free and Fair Elections</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#notices">Notices</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<section class="hero" id="home">
+    <h2>Your Vote. Your Voice. Your Future.</h2>
+    <p>Welcome to the Election Commission
+       information portal.</p>
+    <button onclick="showMessage()">
+        Learn More
+    </button>
+</section>
+
+<div class="container" id="about">
+    <h2 class="section-title">About Us</h2>
+    <div class="card">
+        <p>
+            The Election Commission is responsible for
+            conducting elections and supporting the
+            democratic process.
+        </p>
+    </div>
+</div>
+
+<div class="container" id="services">
+    <h2 class="section-title">Our Services</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Voter Registration</h3>
+            <p>Information about voter registration.</p>
+            <button onclick="showMessage()">
+                View Details
+            </button>
+        </div>
+
+        <div class="card">
+            <h3>Election Information</h3>
+            <p>View election dates and information.</p>
+            <button onclick="showMessage()">
+                View Details
+            </button>
+        </div>
+
+        <div class="card">
+            <h3>Election Results</h3>
+            <p>Access officially published results.</p>
+            <button onclick="showMessage()">
+                View Results
+            </button>
+        </div>
+
+        <div class="card">
+            <h3>Election Notices</h3>
+            <p>Read election announcements and notices.</p>
+            <button onclick="showMessage()">
+                Read Notices
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<div class="container" id="notices">
+    <h2 class="section-title">Latest Notices</h2>
+    <div class="card">
+        <p>• Voter registration information</p>
+        <br>
+        <p>• Election awareness programs</p>
+        <br>
+        <p>• Important election announcements</p>
+    </div>
+</div>
+
+<div class="container" id="contact">
+    <h2 class="section-title">Contact Us</h2>
+    <div class="card">
+        <p>Email: info@example.com</p>
+        <p>Website: Demo Election Portal</p>
+    </div>
+</div>
+
+<footer>
+    <p>Election Commission - Test Website</p>
+    <p>© 2026 All Rights Reserved</p>
+    <small>Unofficial demonstration website</small>
+</footer>
+
+<script>
+    function showMessage() {
+        alert("Welcome to the Election Commission Demo Website!");
+    }
+</script>
+
+</body>
+</html>
